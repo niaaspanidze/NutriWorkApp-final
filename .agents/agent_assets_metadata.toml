@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "DzlGoHOo42SjRySXqY4NZ"
+uri = "file://artifacts/nutriwork/src/assets/hero-bowl.png"
+type = "image"
+title = "vibrant healthy grain bowl"
+
+[[generated]]
+id = "UHHvx5PZuQ1jXdDilN1Dh"
+uri = "file://artifacts/nutriwork/src/assets/meal-mon.png"
+type = "image"
+title = "Mediterranean grain bowl"
+
+[[generated]]
+id = "nlw4w180WNpue_t3V-quS"
+uri = "file://artifacts/nutriwork/src/assets/meal-tue.png"
+type = "image"
+title = "Georgian grilled chicken salad"
+
+[[generated]]
+id = "939gNJbtuiM8BrQMSNpRj"
+uri = "file://artifacts/nutriwork/src/assets/meal-wed.png"
+type = "image"
+title = "Asian noodle bowl"
+
+[[generated]]
+id = "GmP9MlBvQQHZsN3UXtPKu"
+uri = "file://artifacts/nutriwork/src/assets/meal-thu.png"
+type = "image"
+title = "Turkish red lentil soup"
+
+[[generated]]
+id = "OIkIn9nUt1Wm-sdaAxG2z"
+uri = "file://artifacts/nutriwork/src/assets/meal-fri.png"
+type = "image"
+title = "Italian quinoa plate"
