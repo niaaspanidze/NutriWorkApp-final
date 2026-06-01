@@ -171,6 +171,20 @@ export function Landing() {
                 <p className="text-muted-foreground">Reliable delivery directly to your Tbilisi office between 10:00 and 18:00, Mon-Fri.</p>
               </motion.div>
             </div>
+
+            {/* Cancel anytime banner */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="mt-12 flex items-center justify-center gap-3 bg-primary/8 border border-primary/20 rounded-2xl py-4 px-6"
+            >
+              <span className="text-2xl">🔓</span>
+              <p className="text-foreground font-semibold text-lg">
+                You can <span className="text-primary">cancel anytime</span> — no lock-in, no questions asked.
+              </p>
+            </motion.div>
           </div>
         </section>
 

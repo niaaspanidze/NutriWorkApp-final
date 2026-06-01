@@ -14,7 +14,7 @@ import { TimePickerModal } from "@/components/TimePickerModal";
 import { MealChangeModal } from "@/components/MealChangeModal";
 import { MealCard, MealData } from "@/components/MealCard";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { CheckCircle2, Pencil } from "lucide-react";
+import { Pencil, PauseCircle, PlayCircle, XCircle } from "lucide-react";
 
 import mealMonSrc from "@/assets/meal-mon.png";
 import mealTueSrc from "@/assets/meal-tue.png";
@@ -161,6 +161,9 @@ export function Dashboard() {
 
   const [activePlan, setActivePlan] = useState<PlanId>("balance");
   const [planModalOpen, setPlanModalOpen] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [cancelModalOpen, setCancelModalOpen] = useState(false);
+  const [isCancelled, setIsCancelled] = useState(false);
 
   const [syncTimes, setSyncTimes] = useState(false);
   const [times, setTimes] = useState<Record<string, string>>({
@@ -241,44 +244,89 @@ export function Dashboard() {
             {/* Subscription Banner */}
             <AnimatePresence mode="wait">
               <motion.div
-                key={activePlan}
+                key={activePlan + String(isPaused) + String(isCancelled)}
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.2 }}
               >
-                <Card className={`${planBannerBg[activePlan]} border shadow-sm overflow-hidden relative`}>
-                  <div className={`absolute top-0 left-0 w-1 h-full ${planBarColor[activePlan]}`} />
-                  <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                      <div className="flex items-center gap-3 mb-1.5">
-                        <Badge className={`${planBadgeColor[activePlan]} border-none font-bold uppercase tracking-wider text-xs`}>
-                          ● Active
-                        </Badge>
-                        <span className="font-extrabold text-foreground text-lg">{planMeta.label}</span>
-                      </div>
-                      <p className="text-muted-foreground text-sm font-medium">
-                        One delivery per working day • 10:00 AM – 6:00 PM • {planMeta.kcal}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-6">
-                      <div className="text-right hidden sm:block">
-                        <p className="text-sm font-bold text-foreground">Current Week</p>
-                        <p className="text-sm text-muted-foreground">May 31 – Jun 4</p>
+                {isCancelled ? (
+                  <Card className="bg-destructive/5 border-destructive/20 border shadow-sm overflow-hidden relative">
+                    <div className="absolute top-0 left-0 w-1 h-full bg-destructive" />
+                    <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-3 mb-1.5">
+                          <Badge className="bg-destructive text-white border-none font-bold uppercase tracking-wider text-xs">Cancelled</Badge>
+                          <span className="font-extrabold text-foreground text-lg">{planMeta.label}</span>
+                        </div>
+                        <p className="text-muted-foreground text-sm font-medium">Your subscription has been cancelled. You won't be charged next week.</p>
                       </div>
                       <Button
-                        data-testid="btn-change-plan"
-                        variant="outline"
-                        size="sm"
-                        className="gap-2 font-bold border-border hover:border-foreground/30 shrink-0"
-                        onClick={() => setPlanModalOpen(true)}
+                        data-testid="btn-reactivate"
+                        className="bg-primary hover:bg-primary/90 text-white font-bold shrink-0"
+                        onClick={() => setIsCancelled(false)}
                       >
-                        <Pencil size={14} />
-                        Change Plan
+                        Reactivate
                       </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                ) : (
+                  <Card className={`${isPaused ? "bg-muted border-border" : planBannerBg[activePlan]} border shadow-sm overflow-hidden relative`}>
+                    <div className={`absolute top-0 left-0 w-1 h-full ${isPaused ? "bg-muted-foreground" : planBarColor[activePlan]}`} />
+                    <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <div className="flex items-center gap-3 mb-1.5">
+                          <Badge className={`${isPaused ? "bg-muted-foreground text-white" : planBadgeColor[activePlan]} border-none font-bold uppercase tracking-wider text-xs`}>
+                            {isPaused ? "⏸ Paused" : "● Active"}
+                          </Badge>
+                          <span className="font-extrabold text-foreground text-lg">{planMeta.label}</span>
+                        </div>
+                        <p className="text-muted-foreground text-sm font-medium">
+                          {isPaused
+                            ? "Deliveries are paused. Resume anytime to continue your plan."
+                            : `One delivery per working day • 10:00 AM – 6:00 PM • ${planMeta.kcal}`}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <div className="text-right hidden sm:block mr-2">
+                          <p className="text-sm font-bold text-foreground">Current Week</p>
+                          <p className="text-sm text-muted-foreground">May 31 – Jun 4</p>
+                        </div>
+                        {!isPaused && (
+                          <Button
+                            data-testid="btn-change-plan"
+                            variant="outline"
+                            size="sm"
+                            className="gap-1.5 font-semibold border-border hover:border-foreground/30"
+                            onClick={() => setPlanModalOpen(true)}
+                          >
+                            <Pencil size={13} />
+                            Change Plan
+                          </Button>
+                        )}
+                        <Button
+                          data-testid="btn-pause-subscription"
+                          variant="outline"
+                          size="sm"
+                          className={`gap-1.5 font-semibold ${isPaused ? "border-primary text-primary hover:bg-primary/10" : "border-border hover:border-foreground/30"}`}
+                          onClick={() => setIsPaused(!isPaused)}
+                        >
+                          {isPaused ? <><PlayCircle size={13} /> Resume</> : <><PauseCircle size={13} /> Pause</>}
+                        </Button>
+                        <Button
+                          data-testid="btn-cancel-subscription"
+                          variant="outline"
+                          size="sm"
+                          className="gap-1.5 font-semibold border-destructive/30 text-destructive hover:bg-destructive/10 hover:border-destructive"
+                          onClick={() => setCancelModalOpen(true)}
+                        >
+                          <XCircle size={13} />
+                          Cancel
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -413,6 +461,48 @@ export function Dashboard() {
         onSelect={handleMealChange}
         currentMealId={editingMealId}
       />
+
+      {/* Cancel Confirmation Modal */}
+      <Dialog open={cancelModalOpen} onOpenChange={setCancelModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">Cancel Subscription?</DialogTitle>
+          </DialogHeader>
+          <div className="mt-2 space-y-3">
+            <p className="text-muted-foreground">
+              You'll still receive deliveries through the end of this week. No further charges will be made.
+            </p>
+            <div className="bg-muted/60 rounded-2xl p-4 space-y-2 text-sm">
+              <div className="flex items-center gap-2 text-foreground font-medium">
+                <span className="text-primary">✓</span> No cancellation fee
+              </div>
+              <div className="flex items-center gap-2 text-foreground font-medium">
+                <span className="text-primary">✓</span> Deliveries continue this week
+              </div>
+              <div className="flex items-center gap-2 text-foreground font-medium">
+                <span className="text-primary">✓</span> You can reactivate anytime
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 mt-4">
+            <Button
+              variant="outline"
+              className="flex-1 font-semibold"
+              onClick={() => setCancelModalOpen(false)}
+              data-testid="btn-keep-subscription"
+            >
+              Keep My Plan
+            </Button>
+            <Button
+              className="flex-1 bg-destructive hover:bg-destructive/90 text-white font-bold"
+              onClick={() => { setIsCancelled(true); setCancelModalOpen(false); }}
+              data-testid="btn-confirm-cancel"
+            >
+              Yes, Cancel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

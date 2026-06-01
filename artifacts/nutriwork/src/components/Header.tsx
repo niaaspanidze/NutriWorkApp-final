@@ -43,9 +43,14 @@ export function Header() {
                 <Button onClick={logout} variant="outline" className="text-destructive hover:text-destructive hover:bg-destructive/10">Log out</Button>
               </>
             ) : (
-              <Link href="/auth">
-                <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-6">Sign In</Button>
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link href="/auth">
+                  <Button variant="outline" className="font-medium px-5" data-testid="btn-sign-in">Sign In</Button>
+                </Link>
+                <Link href="/auth">
+                  <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-medium px-5" data-testid="btn-sign-up">Sign Up</Button>
+                </Link>
+              </div>
             )}
           </div>
         </div>
@@ -73,9 +78,14 @@ export function Header() {
                 <Button onClick={logout} variant="outline" className="w-full text-destructive">Log out</Button>
               </>
             ) : (
-              <Link href="/auth">
-                <Button className="w-full bg-primary text-primary-foreground">Sign In</Button>
-              </Link>
+              <>
+                <Link href="/auth">
+                  <Button variant="outline" className="w-full" data-testid="btn-sign-in-mobile">Sign In</Button>
+                </Link>
+                <Link href="/auth">
+                  <Button className="w-full bg-primary text-primary-foreground" data-testid="btn-sign-up-mobile">Sign Up</Button>
+                </Link>
+              </>
             )}
           </div>
         </div>
