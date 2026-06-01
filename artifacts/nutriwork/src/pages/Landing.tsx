@@ -94,11 +94,14 @@ export function Landing() {
                       Order Your First Week
                     </Button>
                   </Link>
-                  <Link href="#menu">
-                    <Button variant="outline" className="h-14 px-8 text-lg font-bold rounded-full w-full sm:w-auto border-2 hover:bg-muted">
-                      View Menu
-                    </Button>
-                  </Link>
+                  <Button
+                    variant="outline"
+                    className="h-14 px-8 text-lg font-bold rounded-full w-full sm:w-auto border-2 hover:bg-muted"
+                    onClick={() => document.getElementById("menu")?.scrollIntoView({ behavior: "smooth" })}
+                    data-testid="btn-view-menu"
+                  >
+                    View Menu
+                  </Button>
                 </div>
               </motion.div>
               
@@ -120,10 +123,9 @@ export function Landing() {
         </section>
 
         {/* Social Proof Banner */}
-        <section className="w-full bg-primary/10 py-4 border-y border-primary/20">
+        <section className="w-full bg-primary py-5 border-y border-primary">
           <div className="container mx-auto px-4 text-center">
-            <p className="text-primary-foreground/80 text-foreground font-medium flex items-center justify-center gap-2">
-              <span className="text-lg">✨</span>
+            <p className="text-white font-semibold text-base flex items-center justify-center gap-2">
               The NutriWork team is still small. We only serve 50 office employees daily in Tbilisi to ensure unmatched quality.
             </p>
           </div>
