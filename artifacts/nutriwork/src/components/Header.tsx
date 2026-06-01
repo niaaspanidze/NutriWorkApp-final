@@ -6,9 +6,14 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 export function Header() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const { user, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleLogout = () => {
+    logout();
+    setLocation("/");
+  };
 
   const scrollToSection = (id: string) => {
     setIsMobileMenuOpen(false);
@@ -40,7 +45,7 @@ export function Header() {
                 <Link href="/dashboard">
                   <Button variant="ghost" className="font-medium">Dashboard</Button>
                 </Link>
-                <Button onClick={logout} variant="outline" className="text-destructive hover:text-destructive hover:bg-destructive/10">Log out</Button>
+                <Button onClick={handleLogout} variant="outline" className="text-destructive hover:text-destructive hover:bg-destructive/10" data-testid="btn-logout">Log out</Button>
               </>
             ) : (
               <div className="flex items-center gap-2">
@@ -75,7 +80,7 @@ export function Header() {
                 <Link href="/dashboard">
                   <Button className="w-full justify-start" variant="ghost">Dashboard</Button>
                 </Link>
-                <Button onClick={logout} variant="outline" className="w-full text-destructive">Log out</Button>
+                <Button onClick={handleLogout} variant="outline" className="w-full text-destructive" data-testid="btn-logout-mobile">Log out</Button>
               </>
             ) : (
               <>
