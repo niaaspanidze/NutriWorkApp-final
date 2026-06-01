@@ -207,6 +207,16 @@ export function Dashboard() {
   const planMeta = PLAN_META[activePlan];
   const firstName = user.name.split(" ")[0];
 
+  const today = new Date();
+  const todayLabel = today.toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" });
+
+  // Compute Mon–Fri of the current week
+  const dayOfWeek = today.getDay(); // 0=Sun,1=Mon,...6=Sat
+  const diffToMon = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek);
+  const monday = new Date(today); monday.setDate(today.getDate() + diffToMon);
+  const friday = new Date(monday); friday.setDate(monday.getDate() + 4);
+  const weekLabel = `${monday.toLocaleDateString("en-US", { month: "short", day: "numeric" })} – ${friday.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+
   const planBannerBg: Record<PlanId, string> = {
     slim: "bg-blue-50 border-blue-200",
     balance: "bg-primary/10 border-primary/20",
@@ -237,7 +247,7 @@ export function Dashboard() {
                 <h1 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
                   Good week ahead, <span className="text-primary">{firstName}</span>! 👋
                 </h1>
-                <p className="text-muted-foreground font-medium mt-2">Mon May 31, 2026</p>
+                <p className="text-muted-foreground font-medium mt-2">{todayLabel}</p>
               </div>
             </div>
 
@@ -290,7 +300,7 @@ export function Dashboard() {
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <div className="text-right hidden sm:block mr-2">
                           <p className="text-sm font-bold text-foreground">Current Week</p>
-                          <p className="text-sm text-muted-foreground">May 31 – Jun 4</p>
+                          <p className="text-sm text-muted-foreground">{weekLabel}</p>
                         </div>
                         {!isPaused && (
                           <Button
