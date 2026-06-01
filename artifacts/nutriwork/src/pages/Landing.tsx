@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowRight, Leaf, Clock, Truck } from "lucide-react";
+import { ArrowRight, Leaf, Clock, Truck, CheckCircle } from "lucide-react";
 import heroBowlSrc from "@/assets/hero-bowl.png";
 import mealMonSrc from "@/assets/meal-mon.png";
 import mealTueSrc from "@/assets/meal-tue.png";
@@ -123,11 +123,40 @@ export function Landing() {
         </section>
 
         {/* Social Proof Banner */}
-        <section className="w-full bg-primary py-10 border-y border-primary">
-          <div className="container mx-auto px-4 text-center">
-            <p className="text-white font-semibold text-base flex items-center justify-center gap-2">
-              The NutriWork team is still small. We only serve 50 office employees daily in Tbilisi to ensure unmatched quality.
-            </p>
+        <section className="w-full py-8">
+          <div className="container mx-auto px-4 max-w-screen-xl">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="relative overflow-hidden rounded-3xl bg-primary px-8 py-8 md:py-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg shadow-primary/25"
+            >
+              {/* Decorative circles */}
+              <div className="absolute -top-8 -left-8 w-36 h-36 rounded-full bg-white/5 pointer-events-none" />
+              <div className="absolute -bottom-10 -right-10 w-48 h-48 rounded-full bg-white/5 pointer-events-none" />
+
+              {/* Left: icon + text */}
+              <div className="flex items-center gap-4 z-10">
+                <div className="shrink-0 w-12 h-12 rounded-full bg-white/15 flex items-center justify-center">
+                  <CheckCircle className="w-6 h-6 text-white" />
+                </div>
+                <p className="text-white font-medium text-base md:text-lg leading-snug max-w-xl">
+                  The NutriWork team is still small. We only serve{" "}
+                  <span className="font-extrabold">50 office employees</span> daily in Tbilisi to ensure unmatched quality.
+                </p>
+              </div>
+
+              {/* Right: CTA button */}
+              <Link href="/auth" className="shrink-0 z-10">
+                <Button
+                  data-testid="btn-join-us-now"
+                  className="bg-white text-primary hover:bg-white/90 font-bold px-7 h-11 rounded-full shadow-md transition-all hover:scale-105 whitespace-nowrap"
+                >
+                  Join Us Now <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Button>
+              </Link>
+            </motion.div>
           </div>
         </section>
 
