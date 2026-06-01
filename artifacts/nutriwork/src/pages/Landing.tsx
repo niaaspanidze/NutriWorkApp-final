@@ -123,7 +123,7 @@ export function Landing() {
         </section>
 
         {/* Social Proof Banner */}
-        <section className="w-full bg-primary py-5 border-y border-primary">
+        <section className="w-full bg-primary py-10 border-y border-primary">
           <div className="container mx-auto px-4 text-center">
             <p className="text-white font-semibold text-base flex items-center justify-center gap-2">
               The NutriWork team is still small. We only serve 50 office employees daily in Tbilisi to ensure unmatched quality.
